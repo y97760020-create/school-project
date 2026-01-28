@@ -1,0 +1,192 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع بيع الساعات المستوردة - تفاعلي متقدم</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #f0f8ff, #e6f0fa);
+    padding: 20px;
+    color: #333;
+  }
+  h1 {
+    text-align: center;
+    color: #0a4d8c;
+    margin-bottom: 30px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  th, td {
+    border: 1px solid #0a4d8c;
+    padding: 12px;
+    text-align: right;
+    transition: all 0.3s ease;
+  }
+  th {
+    background-color: #0a4d8c;
+    color: #fff;
+    font-size: 18px;
+  }
+  tr:nth-child(even) {
+    background-color: #e6f0fa;
+  }
+  tr:nth-child(odd) {
+    background-color: #ffffff;
+  }
+  tr:hover {
+    background-color: #d0e4f7;
+    transform: scale(1.02);
+  }
+  button {
+    background-color: #0a4d8c;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+  }
+  button:hover {
+    background-color: #074a8a;
+    transform: scale(1.1);
+  }
+  /* نافذة منبثقة */
+  .popup {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    padding: 20px;
+    background: #fff;
+    border: 2px solid #0a4d8c;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.5s;
+  }
+  .popup h2 {
+    margin-top: 0;
+    color: #0a4d8c;
+  }
+  .popup button.close {
+    background-color: red;
+    margin-top: 15px;
+    padding: 5px 10px;
+  }
+  .popup button.nav {
+    background-color: #0a4d8c;
+    margin: 5px 2px;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translate(-50%, -45%);}
+    to {opacity: 1; transform: translate(-50%, -50%);}
+  }
+  /* قسم التواصل */
+  .contact {
+    text-align:center; 
+    margin-top:20px; 
+    padding:15px; 
+    border:2px solid #0a4d8c; 
+    border-radius:10px; 
+    background:#e6f0fa;
+  }
+  .contact button {
+    padding:10px 20px;
+    font-size:16px;
+  }
+</style>
+</head>
+<body>
+
+<h1><i class="fa-solid fa-clock"></i> مشروع بيع الساعات المستوردة</h1>
+
+<table id="project-table">
+  <tr>
+    <th>العنصر</th>
+    <th>التفاصيل</th>
+  </tr>
+</table>
+
+<!-- نافذة منبثقة -->
+<div id="popup" class="popup">
+  <h2 id="popup-title"></h2>
+  <p id="popup-content"></p>
+  <button class="nav" onclick="prevItem()">السابق</button>
+  <button class="nav" onclick="nextItem()">التالي</button>
+  <button class="close" onclick="closePopup()">إغلاق</button>
+</div>
+
+<!-- قسم التواصل -->
+<div class="contact">
+  <h3>للتواصل عبر الإنستغرام</h3>
+  <button onclick="window.open('https://www.instagram.com/mulhum007/', '_blank')">
+    <i class="fa-brands fa-instagram"></i> تواصل الآن
+  </button>
+</div>
+
+<script>
+const projectData = [
+  {title:"اسم المشروع", content:"بيع الساعات المستوردة"},
+  {title:"فكرة المشروع", content:"شراء ساعات مستوردة وبيعها للطلاب والمعلمين بأسلوب بسيط ومربح"},
+  {title:"الزبائن / العملاء", content:"طلاب المدرسة، المعلمون، وأولياء الأمور الاختياريين"},
+  {title:"القيمة المقترحة", content:"ساعات جميلة، سعر مناسب، وجودة جيدة تدوم فترة طويلة"},
+  {title:"قنوات الوصول", content:"البيع المباشر في المدرسة، الطلب عبر واتساب، عرض الصور على إنستغرام"},
+  {title:"العلاقة مع العملاء", content:"التعامل بلطف وشرح ميزات الساعة والسماح بالاختيار والتجربة"},
+  {title:"مصادر الدخل", content:"ربح بسيط على كل ساعة تُباع"},
+  {title:"الموارد المطلوبة", content:"ساعات مستوردة، مبلغ للشراء، هاتف للتواصل، ووقت بعد المدرسة"},
+  {title:"الأنشطة الرئيسية", content:"شراء الساعات، عرضها، البيع، تسجيل الطلبات، التغليف البسيط"},
+  {title:"الشركاء الرئيسيون", content:"المورد أو أحد أفراد العائلة أو صديق يساعد في المشروع"},
+  {title:"هيكل التكاليف", content:"ثمن الشراء، التغليف، أي مبلغ صغير للتوصيل إذا طلب"},
+  {title:"لماذا المشروع جيد؟", content:"سهل للطالب، لا يحتاج خبرة، يفيد الزملاء والمعلمين، يعلم التجارة ويمكن تطويره لاحقًا"}
+];
+
+const table = document.getElementById('project-table');
+let currentIndex = 0;
+
+// إنشاء الجدول مع أزرار تفاعلية
+projectData.forEach((item, index) => {
+  const row = table.insertRow();
+  const cell1 = row.insertCell();
+  const cell2 = row.insertCell();
+  cell1.innerHTML = `${item.title} <i class="fa-solid fa-info-circle" onclick="showPopupIndex(${index})" style="cursor:pointer;color:#0a4d8c;"></i>`;
+  cell2.innerHTML = `<button onclick="showPopupIndex(${index})">عرض التفاصيل</button>`;
+});
+
+function showPopupIndex(index) {
+  currentIndex = index;
+  showPopup(projectData[index].title, projectData[index].content);
+}
+
+function showPopup(title, content){
+  document.getElementById('popup-title').innerText = title;
+  document.getElementById('popup-content').innerText = content;
+  document.getElementById('popup').style.display = 'block';
+}
+
+function closePopup(){
+  document.getElementById('popup').style.display = 'none';
+}
+
+function nextItem(){
+  currentIndex = (currentIndex + 1) % projectData.length;
+  showPopup(projectData[currentIndex].title, projectData[currentIndex].content);
+}
+
+function prevItem(){
+  currentIndex = (currentIndex - 1 + projectData.length) % projectData.length;
+  showPopup(projectData[currentIndex].title, projectData[currentIndex].content);
+}
+</script>
+
+</body>
+</html>
